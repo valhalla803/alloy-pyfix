@@ -1,6 +1,6 @@
 [package]
 name = "alloy-pyfix"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Deterministic, zero-dependency Rust syntax-error auto-fixer for Python (24 passes), inverting CPython's grammar, tokenizer, f-string, string_parser, pegen, future, codegen, compiler, and symtable error rules."

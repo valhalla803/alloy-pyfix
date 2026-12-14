@@ -137,3 +137,68 @@ function run(x) {
     assert_eq!(pass2.source, pass1.source);
     assert!(!pass2.changed());
 }
+
+#[test]
+fn closes_unclosed_list_before_sibling_print_call() {
+    let src = "numbers = [1, 2, 3, 4\nprint(numbers)";
+    let res = fix_source(src);
+    assert_eq!(res.source, "numbers = [1, 2, 3, 4]\nprint(numbers)");
+}
+
+#[test]
+fn closes_unclosed_method_call_before_sibling_method_call() {
+    let src = "\
+class Calculator
+    def __init__(self):
+        self.history = []
+
+    def add(self, a, b)
+        result = a + b
+        self.history.append(result)
+        return result
+
+    def show_history(self)
+        for item in self.history
+            print(item)
+
+calc = Calculator()
+calc.add(10, 20
+calc.show_history()";
+    let res = fix_source(src);
+    assert!(res.source.contains("class Calculator:"));
+    assert!(res.source.contains("def add(self, a, b):"));
+    assert!(res.source.contains("def show_history(self):"));
+    assert!(res.source.contains("for item in self.history:"));
+    assert!(res.source.ends_with("calc = Calculator()\ncalc.add(10, 20)\ncalc.show_history()"));
+}
+
+#[test]
+fn closes_unclosed_bracket_before_sibling_assignment_inside_function() {
+    let src = "def f():\n    nums = [1, 2, 3\n    total = sum(nums)\n    return total";
+    let res = fix_source(src);
+    assert_eq!(
+        res.source,
+        "def f():\n    nums = [1, 2, 3]\n    total = sum(nums)\n    return total"
+    );
+}
+
+#[test]
+fn preserves_valid_multiline_calls_and_lists_with_closing_brackets() {
+    let src = "\
+items = [
+    foo(1),
+    bar(2),
+]
+unindented = [
+foo(1),
+bar(2)
+]
+chained = (
+    calc.add(1, 2)
+    + calc.add(3, 4)
+)
+";
+    let res = fix_source(src);
+    assert_eq!(res.source, src);
+    assert!(!res.changed());
+}
