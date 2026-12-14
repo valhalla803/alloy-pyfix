@@ -1,0 +1,23 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Local archives & temporary files
+*.zip
+*.tar.gz
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+[package]
+name = "alloy-pyfix"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Deterministic, zero-dependency Rust syntax-error auto-fixer for Python (24 passes), inverting CPython's grammar, tokenizer, f-string, string_parser, pegen, future, codegen, compiler, and symtable error rules."
+repository = "https://github.com/valhalla803/alloy-pyfix"
+keywords = ["python", "syntax", "fixer", "parser", "ide"]
+categories = ["development-tools", "parsing"]
+
+[[bin]]
+name = "pyfix"
+path = "src/bin/pyfix.rs"
+
+[dependencies]
